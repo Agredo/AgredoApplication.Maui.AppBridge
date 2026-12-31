@@ -32,7 +32,7 @@ function Read-Window([string]$title) {
     $root = [Windows.Automation.AutomationElement]::RootElement
     $byTitle = New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::NameProperty), $title
     $window = $root.FindFirst([Windows.Automation.TreeScope]::Children, $byTitle)
-    if (-not $window) { throw "There is no window “$title”." }
+    if (-not $window) { throw "There is no window named $title." }
     $texts = New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ControlTypeProperty), ([Windows.Automation.ControlType]::Text)
     ($window.FindAll([Windows.Automation.TreeScope]::Descendants, $texts) | ForEach-Object { $_.Current.Name }) -join "`n"
 }
