@@ -14,13 +14,17 @@
 		<ApplicationVersion>1</ApplicationVersion>
 		<!-- With -p:WindowsPackageType=MSIX the apps use the publisher folder, without it a folder of the user. -->
 		<WindowsPackageType Condition="'$(WindowsPackageType)' == ''">None</WindowsPackageType>
-		<RuntimeIdentifier Condition="'$(WindowsPackageType)' == 'MSIX' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">win-x64</RuntimeIdentifier>
 		<DefineConstants Condition="'$(SampleApp)' == 'Two'">$(DefineConstants);TWO</DefineConstants>
 		<!-- So both can be built one after the other. -->
 		<IntermediateOutputPath>obj\$(SampleApp)\$(Configuration)\</IntermediateOutputPath>
 		<OutputPath>bin\$(SampleApp)\$(Configuration)\</OutputPath>
 		<CodesignEntitlements Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">Platforms/iOS/Entitlements.plist</CodesignEntitlements>
 		<CodesignEntitlements Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">Platforms/MacCatalyst/Entitlements.plist</CodesignEntitlements>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(WindowsPackageType)' == 'MSIX' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<SelfContained>true</SelfContained>
+		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 	</PropertyGroup>
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#12324A" />

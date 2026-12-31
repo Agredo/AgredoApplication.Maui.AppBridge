@@ -11,7 +11,7 @@ function Install-Sample([string]$name) {
     # Out-Host, because everything else a function writes becomes its result.
     dotnet build $project -c Release -f $framework "-p:MauiTargetFrameworks=$framework" "-p:SampleApp=$name" -p:Platform=x64 -p:WindowsPackageType=MSIX `
         -p:GenerateAppxPackageOnBuild=true -p:AppxPackageSigningEnabled=false -p:AppxSymbolPackageEnabled=false -p:AppxBundle=Never `
-        -p:SelfContained=true -p:WindowsAppSDKSelfContained=true "-p:AppxPackageDir=$work\$name\\" | Out-Host
+        "-p:AppxPackageDir=$work\$name\\" | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "The package $name could not be built." }
 
     # An unpacked package can be registered without a certificate.
