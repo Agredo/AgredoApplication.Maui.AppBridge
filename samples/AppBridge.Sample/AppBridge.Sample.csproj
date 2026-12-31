@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- One project, two apps: build it once more with -p:SampleApp=Two and install both. -->
+		<SampleApp Condition="'$(SampleApp)' == ''">One</SampleApp>
+		<TargetFrameworks>$(MauiTargetFrameworks)</TargetFrameworks>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>AppBridge.Sample</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<IsPackable>false</IsPackable>
+		<ApplicationTitle>Bridge $(SampleApp)</ApplicationTitle>
+		<ApplicationId>com.agredoapplication.appbridge.$(SampleApp.ToLowerInvariant())</ApplicationId>
+		<ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+		<!-- With -p:WindowsPackageType=MSIX the apps use the publisher folder, without it a folder of the user. -->
+		<WindowsPackageType Condition="'$(WindowsPackageType)' == ''">None</WindowsPackageType>
+		<RuntimeIdentifier Condition="'$(WindowsPackageType)' == 'MSIX' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">win-x64</RuntimeIdentifier>
+		<DefineConstants Condition="'$(SampleApp)' == 'Two'">$(DefineConstants);TWO</DefineConstants>
+		<!-- So both can be built one after the other. -->
+		<IntermediateOutputPath>obj\$(SampleApp)\$(Configuration)\</IntermediateOutputPath>
+		<OutputPath>bin\$(SampleApp)\$(Configuration)\</OutputPath>
+		<CodesignEntitlements Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">Platforms/iOS/Entitlements.plist</CodesignEntitlements>
+		<CodesignEntitlements Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">Platforms/MacCatalyst/Entitlements.plist</CodesignEntitlements>
+	</PropertyGroup>
+	<ItemGroup>
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#12324A" />
+		<MauiSplashScreen Include="Resources\AppIcon\appiconfg.svg" Color="#12324A" BaseSize="128,128" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\AgredoApplication.Maui.AppBridge\AgredoApplication.Maui.AppBridge.csproj" />
+	</ItemGroup>
+</Project>

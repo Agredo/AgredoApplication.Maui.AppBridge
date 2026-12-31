@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>Lists that one app leaves for another app of the same developer on the same device. Without any user interface.</Description>
+  </PropertyGroup>
+</Project>

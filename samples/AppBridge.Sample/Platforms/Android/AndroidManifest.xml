@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application android:allowBackup="false" android:icon="@mipmap/appicon" android:supportsRtl="true" />
+	<!-- Without this Android hides the other app. Only the app that reads needs it. -->
+	<queries>
+		<package android:name="com.agredoapplication.appbridge.one" />
+		<package android:name="com.agredoapplication.appbridge.two" />
+	</queries>
+</manifest>

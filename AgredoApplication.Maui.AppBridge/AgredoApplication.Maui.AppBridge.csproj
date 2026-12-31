@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFrameworks>net11.0;$(MauiTargetFrameworks)</TargetFrameworks>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<Description>Lets the .NET MAUI apps of one developer leave data for each other on the same device: app groups on Apple devices, a content provider on Android, the publisher folder on Windows.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\AgredoApplication.AppBridge\AgredoApplication.AppBridge.csproj" />
+	</ItemGroup>
+</Project>
