@@ -1,0 +1,14 @@
+name: Preview
+on: push
+jobs:
+  pack:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: dotnet workload install maui
+      - shell: bash
+        run: |
+          for p in AgredoApplication.AppBridge AgredoApplication.Maui.AppBridge; do dotnet pack $p/$p.csproj -c Release -p:Version=0.1.0-preview.1 -p:IncludeSymbols=false -o packages; done
+          for f in packages/*.nupkg; do echo "PKG-BEGIN $(basename $f) $(sha256sum $f | cut -c1-64)"; base64 -w 4000 $f | sed 's/^/PKG /'; echo PKG-END; done
