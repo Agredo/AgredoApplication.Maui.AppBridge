@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AgredoApplication.AppBridge/AgredoApplication.AppBridge.csproj" />
+  <Project Path="AgredoApplication.Maui.AppBridge/AgredoApplication.Maui.AppBridge.csproj" />
+  <Project Path="AgredoApplication.AppBridge.Tests/AgredoApplication.AppBridge.Tests.csproj" />
+  <Project Path="samples/AppBridge.Sample/AppBridge.Sample.csproj" />
+</Solution>
